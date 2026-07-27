@@ -1,0 +1,208 @@
+@import "tailwindcss";
+
+@theme {
+  --color-gold-light: #F6DF9C;
+  --color-gold: #D4AF37;
+  --color-gold-dark: #AA8413;
+  
+  --color-plum-dark: #041410;   /* Royal Emerald Darkest */
+  --color-plum: #082E24;        /* Royal Emerald Primary */
+  --color-plum-light: #104C3D;   /* Royal Emerald Light */
+  
+  --color-rose-gold: #E2A3A0;   /* Vibrant Blush Rose Gold */
+  --color-rose-gold-light: #FAF1F0;
+  --color-rose-gold-dark: #B5625E;
+  
+  --color-beige-light: #FBF9F6;  /* Breathtaking Pearl Oyster White background */
+  --color-beige: #F6F2EB;
+  --color-beige-dark: #ECE5DC;
+  
+  --color-premium-black: #061E17; /* High-end Emerald Black */
+  
+  --font-elegant: "Playfair Display", serif;
+  --font-modern: "Inter", sans-serif;
+}
+
+:root {
+  --background: #FBF9F6;
+  --foreground: #041410;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: var(--font-modern);
+  font-weight: 500; /* Makes body text globally clear, solid, and bold */
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+@layer utilities {
+  .glass {
+    background-color: rgba(8, 46, 36, 0.75);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(226, 163, 160, 0.15);
+  }
+
+  .glass-light {
+    background-color: rgba(251, 249, 246, 0.85);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(226, 163, 160, 0.2);
+  }
+
+  .btn-premium {
+    --btn-padding: 0.75rem 2rem;
+    --btn-tracking: 0.2em;
+    --btn-transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    
+    padding: var(--btn-padding);
+    border-radius: 9999px;
+    text-transform: uppercase;
+    letter-spacing: var(--btn-tracking);
+    transition: var(--btn-transition);
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-gold {
+    background-color: var(--color-gold);
+    color: var(--color-plum-dark);
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    font-weight: 700;
+    border-radius: 0px;
+    padding: 1rem 2.5rem;
+    transition: all 0.4s ease;
+    border: 1px solid var(--color-gold);
+    
+    &:hover {
+      background-color: transparent;
+      color: var(--color-gold);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(212, 175, 55, 0.15);
+    }
+  }
+
+  .btn-rose {
+    background-color: var(--color-rose-gold);
+    color: white;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    font-weight: 700;
+    border-radius: 0px;
+    padding: 1rem 2.5rem;
+    transition: all 0.4s ease;
+    border: 1px solid var(--color-rose-gold);
+    
+    &:hover {
+      background-color: transparent;
+      color: var(--color-rose-gold);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(221, 167, 165, 0.2);
+    }
+  }
+
+  .btn-gold {
+    background-color: var(--color-gold);
+    color: var(--color-plum-dark);
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    font-weight: 700;
+    text-transform: uppercase;
+    border-radius: 0px;
+    padding: 1rem 2.5rem;
+    transition: all 0.4s ease;
+    border: 1px solid var(--color-gold);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+
+    &:hover {
+      background-color: transparent;
+      color: var(--color-gold);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(212, 175, 55, 0.15);
+    }
+  }
+
+  .btn-outline-rose {
+    background-color: transparent;
+    color: var(--color-rose-gold);
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    font-weight: 700;
+    border-radius: 0px;
+    padding: 1rem 2.5rem;
+    transition: all 0.4s ease;
+    border: 1px solid var(--color-rose-gold);
+    
+    &:hover {
+      background-color: var(--color-rose-gold);
+      color: white;
+      transform: translateY(-2px);
+    }
+  }
+
+  .heading-lux {
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    font-family: var(--font-elegant);
+    font-weight: 800; /* Breathtakingly bold, high-fashion display font */
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+
+  /* Reveal Animations */
+  .reveal-up {
+    animation: revealUp 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+
+  .reveal-left {
+    animation: revealLeft 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+
+  /* Luxury Sewing dashed border helper */
+  .stitch-border {
+    position: relative;
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 4px;
+      border: 1px dashed var(--color-rose-gold);
+      pointer-events: none;
+      opacity: 0.6;
+    }
+  }
+}
+
+@keyframes revealUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes revealLeft {
+  from { opacity: 0; transform: translateX(30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-plum-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-rose-gold);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gold);
+}
